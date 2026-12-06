@@ -57,6 +57,7 @@ export const DEFAULT_TEMPLATE = `[Pare a história. Você é o assistente de dir
 - Sabor: {{flavor}} (use o sabor só no tom; nunca escreva o nome do sabor, rótulos nem markdown)
 - Explicitude: {{explicitness}}
 - Ritmo: {{pace}}
+- Idioma: {{language}}
 - Kinks permitidos: {{kinks}}
 - Limites (nunca sugerir): {{limits}}
 - Glossário: {{glossary}}
@@ -67,8 +68,37 @@ ${CONSTRAINTS}]`;
 
 // Templates padrão de versões anteriores: quem não editou é atualizado sozinho.
 export const PREVIOUS_TEMPLATES = Object.freeze([
+    "[Pare a história. Você é o assistente de direção de {{user}} num roleplay com {{char}}.\n{{countRule}}\n\n## Persona de {{user}}\n{{persona}}\n\n## Personagem {{char}}\n{{card}}\n\n## Mundo\n{{worldInfo}}\n\n## Cena\n{{scene}}\n\n## Conversa recente\n{{recentChat}}\n\n## Última mensagem de {{char}}\n{{lastMessage}}\n\n## Direção\n- Sabor: {{flavor}} (use o sabor só no tom; nunca escreva o nome do sabor, rótulos nem markdown)\n- Explicitude: {{explicitness}}\n- Ritmo: {{pace}}\n- Kinks permitidos: {{kinks}}\n- Limites (nunca sugerir): {{limits}}\n- Glossário: {{glossary}}\n- Evite repetir: {{avoid}}\n\n## Restrições\n- Escreva SOMENTE a próxima ação ou fala de {{user}}. Nunca narre a reação de {{char}}.\n- 8 a 25 palavras. No máximo 2 frases. Presente do indicativo. 1ª pessoa ou 3ª impessoal.\n- Nada de resumo do que já aconteceu. Nada de \"O que você faz?\". Nada de emoji.\n- Proibido clichê corporal (\"um arrepio percorreu a espinha\"), advérbio de intensidade vazio e adjetivo empilhado.\n- Use apenas nomes, objetos e lugares já presentes no contexto. Não invente personagem, item nem nome próprio.\n- Escreva no idioma da última mensagem.\n- Uma sugestão por linha. Sem numeração, sem marcadores, sem comentário fora das sugestões.]",
     "[Pare a história. Você é o assistente de direção de {{user}} num roleplay com {{char}}.\n{{countRule}}\n\n## Persona de {{user}}\n{{persona}}\n\n## Personagem {{char}}\n{{card}}\n\n## Mundo\n{{worldInfo}}\n\n## Cena\n{{scene}}\n\n## Conversa recente\n{{recentChat}}\n\n## Última mensagem de {{char}}\n{{lastMessage}}\n\n## Direção\n- Sabor: {{flavor}}\n- Explicitude: {{explicitness}}\n- Ritmo: {{pace}}\n- Kinks permitidos: {{kinks}}\n- Limites (nunca sugerir): {{limits}}\n- Glossário: {{glossary}}\n- Evite repetir: {{avoid}}\n\n## Restrições\n- Escreva SOMENTE a próxima ação ou fala de {{user}}. Nunca narre a reação de {{char}}.\n- 8 a 25 palavras. No máximo 2 frases. Presente do indicativo. 1ª pessoa ou 3ª impessoal.\n- Nada de resumo do que já aconteceu. Nada de \"O que você faz?\". Nada de emoji.\n- Proibido clichê corporal (\"um arrepio percorreu a espinha\"), advérbio de intensidade vazio e adjetivo empilhado.\n- Use apenas nomes, objetos e lugares já presentes no contexto. Não invente personagem, item nem nome próprio.\n- Escreva no idioma da última mensagem.\n- Uma sugestão por linha. Sem numeração, sem marcadores, sem comentário fora das sugestões.]",
 ]);
+
+const LANG_WORDS = {
+    português: 'não você uma está ela ele mas para com os as do da na um em eu isso nós tem muito'.split(' '),
+    english: 'the and you her his she he was with that this for are not have what your it is to of'.split(' '),
+    español: 'el los las una pero con por yo tú ella es muy qué eso nos tiene como esto del'.split(' '),
+};
+
+/** Idioma provável do texto (português, english, español) ou null se não houver margem clara. */
+export function detectLanguage(text) {
+    const words = String(text ?? '').toLowerCase().match(/\p{L}+/gu) ?? [];
+    if (words.length < 4) return null;
+    const scores = Object.entries(LANG_WORDS)
+        .map(([lang, list]) => [lang, words.filter(w => list.includes(w)).length])
+        .sort((a, b) => b[1] - a[1]);
+    const [best, second] = scores;
+    return best[1] >= 2 && best[1] >= second[1] * 1.5 ? best[0] : null;
+}
+
+/** Instrução de idioma: o escolhido pelo usuário ou o da última mensagem, mesmo com contexto em outra língua. */
+export function languageText(language, lastMessage) {
+    const chosen = String(language ?? '').trim();
+    if (chosen && chosen.toLowerCase() !== 'auto') {
+        return `escreva SOMENTE em ${chosen}, mesmo que o contexto esteja em outro idioma`;
+    }
+    const detected = detectLanguage(lastMessage);
+    const same = 'o mesmo da última mensagem de {{char}}, mesmo que o resto do contexto esteja em outro idioma';
+    return detected ? `${same} (${detected})` : same;
+}
 
 const NONE = '(nenhum)';
 const MAX_MESSAGE_CHARS = 700;
@@ -146,6 +176,7 @@ export function buildPrompt(context) {
         limits = [],
         kinks = [],
         glossary = '',
+        language = '',
         explicitness = 'fade',
         pace = 'hold',
         count = 3,
@@ -221,6 +252,7 @@ export function buildPrompt(context) {
         glossary: String(glossary).trim() || NONE,
         explicitness: EXPLICITNESS[explicitness] ?? EXPLICITNESS.fade,
         pace: PACE[pace] ?? PACE.hold,
+        language: languageText(language, lastMessage),
         count: String(count),
         flavor: flavorText(flavor, flavors),
         avoid: escapeMacros(avoidText(avoid)),

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2
+
+- Fix: suggestions came out in English when the rest of the context (card, World Info, earlier messages) was in English and the last message was in Portuguese. The prompt now has an explicit language line: the language you choose, or the one detected in the last message (Portuguese, English or Spanish), or the generic "same as the last message" when detection is unsure.
+- New setting: Output language. Empty means automatic. Fill it (for example `Português do Brasil`) to force it.
+- A stored default template from 1.2.0 or 1.2.1 that you never edited is replaced by the new default.
+
 ## 1.2.1
 
 - Fix: chip text wrapped to a single clipped line under some themes, with ▶ and ✎ drawn over it. The chip now forces wrapping and clips inside itself.

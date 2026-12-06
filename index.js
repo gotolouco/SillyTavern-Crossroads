@@ -26,6 +26,7 @@ import { SCENE_EVERY, buildScenePrompt, isSceneStale, parseScene, sceneToText } 
         kinks: [],
         limits: [],
         glossary: '',
+        language: '',
         includeWI: true,
         includeAN: true,
         useJsonSchema: false,
@@ -141,6 +142,7 @@ import { SCENE_EVERY, buildScenePrompt, isSceneStale, parseScene, sceneToText } 
             limits: union(s.limits, ov.limits),
             kinks: union(s.kinks, ov.kinks),
             glossary: s.glossary,
+            language: s.language,
             explicitness: s.explicitness,
             pace: s.pace,
             count: s.count,
@@ -625,6 +627,7 @@ import { SCENE_EVERY, buildScenePrompt, isSceneStale, parseScene, sceneToText } 
         ['list', 'kinks', 'Kinks (one per line)'],
         ['list', 'limits', 'Limits: never suggest (one per line)'],
         ['text', 'glossary', 'Glossary (term = meaning)'],
+        ['text', 'language', 'Output language (empty = same as the last message), e.g. Português do Brasil'],
     ];
 
     const toList = (text) => text.split('\n').map(x => x.trim()).filter(Boolean);

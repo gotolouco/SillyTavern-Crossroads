@@ -87,11 +87,12 @@ Open **Extensions** and expand **Crossroads**.
 | Kinks | empty | One per line. Suggestions may lean on these. |
 | Limits | empty | One per line. Suggestions never go there. |
 | Glossary | empty | `term = meaning`, to keep the model on your vocabulary |
+| Output language | empty | Empty follows the last message. Fill it (for example `Português do Brasil`) to force a language. |
 | Prompt template | built in | Editable, with a reset button |
 
 ### Template placeholders
 
-`{{char}}` `{{user}}` `{{persona}}` `{{card}}` `{{lastMessage}}` `{{recentChat}}` `{{worldInfo}}` `{{scene}}` `{{limits}}` `{{kinks}}` `{{explicitness}}` `{{pace}}` `{{count}}` `{{countRule}}` `{{flavor}}` `{{glossary}}` `{{avoid}}`
+`{{char}}` `{{user}}` `{{persona}}` `{{card}}` `{{lastMessage}}` `{{recentChat}}` `{{worldInfo}}` `{{scene}}` `{{limits}}` `{{kinks}}` `{{explicitness}}` `{{pace}}` `{{count}}` `{{countRule}}` `{{flavor}}` `{{glossary}}` `{{language}}` `{{avoid}}`
 
 The default template is written in Portuguese and tells the model to answer in the language of the last message, so it works for English roleplay too. You can translate it freely. Your own template survives updates.
 
@@ -128,6 +129,8 @@ Data lives in the chat file: `{ v: 2, bySwipe: { "<swipeId>": { s: [...], flavor
 **No buttons after a reply.** Make sure the extension is enabled and Manual only is off. Open the browser console (F12) and look for `[Crossroads]`. Try `/crossroads reroll`.
 
 **The error state keeps showing "nenhuma sugestão válida na resposta".** The model did not return usable lines. Lower the number of suggestions, try another model, or simplify a custom template. Reasoning models that spend the whole budget thinking may need a larger response length.
+
+**Suggestions come out in the wrong language.** Set **Output language** to the one you want. With the field empty, the extension follows the last message and says so in the prompt, but a model can still be pulled by a card or World Info written in another language.
 
 **Suggestions repeat or narrate what the character does.** Raise the number of recent messages, add the offending phrasing to the glossary, or use a stronger flavor setting. The restriction block lives in the template and you can tighten it.
 
