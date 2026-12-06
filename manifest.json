@@ -1,0 +1,11 @@
+{
+  "display_name": "Crossroads",
+  "loading_order": 10,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "Jax",
+  "version": "1.0.0",
+  "homePage": ""
+}

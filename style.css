@@ -1,0 +1,14 @@
+#choices_bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px 10px;
+}
+#choices_bar:empty { display: none; }
+.choices_btn {
+    flex: 1 1 220px;
+    text-align: left;
+    white-space: normal;
+    line-height: 1.3;
+}
+.choices_status { opacity: 0.6; padding: 4px; }
