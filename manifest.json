@@ -5,7 +5,8 @@
   "optional": [],
   "js": "index.js",
   "css": "style.css",
-  "author": "Jax",
-  "version": "1.0.0",
-  "homePage": ""
+  "author": "gotolouco",
+  "version": "1.2.0",
+  "homePage": "https://github.com/gotolouco/SillyTavern-Crossroads",
+  "minimum_client_version": "1.12.0"
 }
