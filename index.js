@@ -1,5 +1,5 @@
 import { createStore } from './store.js';
-import { buildPrompt, buildEmbeddedInstruction, DEFAULT_TEMPLATE, DEFAULT_FLAVORS, FLAVOR_NAMES } from './prompt.js';
+import { buildPrompt, buildEmbeddedInstruction, DEFAULT_TEMPLATE, DEFAULT_FLAVORS, FLAVOR_NAMES, PREVIOUS_TEMPLATES } from './prompt.js';
 import { parseSuggestions, parseTagged, leadVerbs, similarity } from './parser.js';
 import { SCENE_EVERY, buildScenePrompt, isSceneStale, parseScene, sceneToText } from './scene.js';
 
@@ -78,6 +78,8 @@ import { SCENE_EVERY, buildScenePrompt, isSceneStale, parseScene, sceneToText } 
         for (const k of Object.keys(DEFAULTS)) {
             if (!(k in s)) s[k] = structuredClone(DEFAULTS[k]);
         }
+        // template padrão de versão anterior (não editado): troca pelo atual
+        if (PREVIOUS_TEMPLATES.includes(s.template)) s.template = DEFAULT_TEMPLATE;
         return s;
     }
 

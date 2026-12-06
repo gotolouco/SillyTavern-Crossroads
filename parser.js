@@ -7,6 +7,10 @@ const CJK = /[぀-ヿ㐀-鿿豈-﫿가-힯]/g;
 const NUM_MARK = /^\s*(?:[0-9０-９]+[.)．）:：、]|\([0-9]+\))\s*/;
 const BULLET_MARK = /^\s*[-*•・●▪‣–—]\s+/;
 const PREFIX = /^(?:[0-9０-９]+[.)．）:：、]|\([0-9]+\)|[-*•・●▪‣–—])\s+/;
+// Rótulos que o modelo costuma colar no começo: **Cauteloso:** texto, **Cauteloso**: texto, Cauteloso: texto
+const BOLD_LABEL = /^\*{1,2}[^*:\n]{1,40}:\*{1,2}\s*/;
+const BOLD_LABEL_COLON_OUT = /^\*{1,2}[^*:\n]{1,40}\*{1,2}\s*:\s*/;
+const FLAVOR_LABEL = /^(?:ação|acao|fala|ousado|proativo|cauteloso|observador|brincalh[ãa]o|carinhoso|provocador|action|dialogue|bold|cautious|playful|tender|teasing|sabor|flavor)\s*[:：]\s+/iu;
 
 /** Palavras; para escritas sem espaço (japonês, chinês, coreano) estima por caracteres. */
 export function countWords(text) {
@@ -144,7 +148,7 @@ function fromLines(t) {
 export function cleanItem(s) {
     let t = String(s ?? '').replace(/<\/?choice>/gi, '').replace(/\s+/g, ' ').trim();
     for (;;) {
-        const n = t.replace(PREFIX, '');
+        const n = t.replace(PREFIX, '').replace(BOLD_LABEL, '').replace(BOLD_LABEL_COLON_OUT, '').replace(FLAVOR_LABEL, '');
         if (n === t) break;
         t = n;
     }

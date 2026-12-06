@@ -6,7 +6,7 @@
   "js": "index.js",
   "css": "style.css",
   "author": "gotolouco",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "homePage": "https://github.com/gotolouco/SillyTavern-Crossroads",
   "minimum_client_version": "1.12.0"
 }

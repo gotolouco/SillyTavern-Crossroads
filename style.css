@@ -27,9 +27,10 @@
 }
 .crossroads-bar:empty { display: none; }
 
-.crossroads-chip {
+.crossroads-root .crossroads-chip {
     display: flex;
     align-items: stretch;
+    box-sizing: border-box;
     min-height: 44px;
     background: var(--SmartThemeBlurTintColor);
     border: 1px solid var(--SmartThemeBorderColor);
@@ -51,12 +52,19 @@
     -webkit-tap-highlight-color: transparent;
 }
 
-.crossroads-chip-main {
+.crossroads-root .crossroads-chip-main {
     flex: 1 1 auto;
     min-width: 0;
+    box-sizing: border-box;
     padding: 8px 10px;
     text-align: left;
     line-height: 1.3;
+    /* o tema do SillyTavern pode impor nowrap e corte em button: aqui o texto quebra linha */
+    white-space: normal;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    height: auto;
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;

@@ -54,7 +54,7 @@ export const DEFAULT_TEMPLATE = `[Pare a história. Você é o assistente de dir
 {{lastMessage}}
 
 ## Direção
-- Sabor: {{flavor}}
+- Sabor: {{flavor}} (use o sabor só no tom; nunca escreva o nome do sabor, rótulos nem markdown)
 - Explicitude: {{explicitness}}
 - Ritmo: {{pace}}
 - Kinks permitidos: {{kinks}}
@@ -64,6 +64,11 @@ export const DEFAULT_TEMPLATE = `[Pare a história. Você é o assistente de dir
 
 ## Restrições
 ${CONSTRAINTS}]`;
+
+// Templates padrão de versões anteriores: quem não editou é atualizado sozinho.
+export const PREVIOUS_TEMPLATES = Object.freeze([
+    "[Pare a história. Você é o assistente de direção de {{user}} num roleplay com {{char}}.\n{{countRule}}\n\n## Persona de {{user}}\n{{persona}}\n\n## Personagem {{char}}\n{{card}}\n\n## Mundo\n{{worldInfo}}\n\n## Cena\n{{scene}}\n\n## Conversa recente\n{{recentChat}}\n\n## Última mensagem de {{char}}\n{{lastMessage}}\n\n## Direção\n- Sabor: {{flavor}}\n- Explicitude: {{explicitness}}\n- Ritmo: {{pace}}\n- Kinks permitidos: {{kinks}}\n- Limites (nunca sugerir): {{limits}}\n- Glossário: {{glossary}}\n- Evite repetir: {{avoid}}\n\n## Restrições\n- Escreva SOMENTE a próxima ação ou fala de {{user}}. Nunca narre a reação de {{char}}.\n- 8 a 25 palavras. No máximo 2 frases. Presente do indicativo. 1ª pessoa ou 3ª impessoal.\n- Nada de resumo do que já aconteceu. Nada de \"O que você faz?\". Nada de emoji.\n- Proibido clichê corporal (\"um arrepio percorreu a espinha\"), advérbio de intensidade vazio e adjetivo empilhado.\n- Use apenas nomes, objetos e lugares já presentes no contexto. Não invente personagem, item nem nome próprio.\n- Escreva no idioma da última mensagem.\n- Uma sugestão por linha. Sem numeração, sem marcadores, sem comentário fora das sugestões.]",
+]);
 
 const NONE = '(nenhum)';
 const MAX_MESSAGE_CHARS = 700;

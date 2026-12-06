@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1
+
+- Fix: chip text wrapped to a single clipped line under some themes, with ▶ and ✎ drawn over it. The chip now forces wrapping and clips inside itself.
+- Fix: models that glue a flavor label to the start of a suggestion (`**Cauteloso:** ...`, `Carinhoso: ...`) no longer show it. The parser strips it, and the default template now asks the model not to write labels or markdown.
+- A stored default template from 1.2.0 that you never edited is replaced by the new default. Edited templates are left alone.
+
 ## 1.2.0
 
 Hardening release for serious roleplay and ERP use. Six blocks, one commit each.
